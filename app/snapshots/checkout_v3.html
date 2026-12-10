@@ -1,0 +1,119 @@
+<!-- Sprint 43: the design-system churn from v2, PLUS six genuine regressions.
+     This is what a real release looks like: benign refactoring and real bugs
+     arrive in the same diff, and the suite has to tell them apart.
+
+     R1  the Place order button is gone; a botched flag left "Save for later"
+         in the primary action slot -- same position, same classes
+     R2  the order total now renders the PRE-TAX subtotal
+     R3  the terms-of-service checkbox was dropped; only the marketing
+         opt-in remains, and it sits in the same slot
+     R4  every Remove button lost its item name; three now share one label
+     R5  Ontario is missing from the province list
+     R6  the promo input is readonly, so no code can be applied        -->
+<main class="Checkout-root" data-page="checkout">
+  <h1 class="Checkout__title">Checkout</h1>
+
+  <section class="Panel" aria-labelledby="h-contact">
+    <h2 id="h-contact">Contact</h2>
+    <div class="Field-group">
+      <div class="Field">
+        <label for="contact-email">Email address</label>
+        <input type="email" id="contact-email" name="email" class="Input Input--text"
+               data-testid="checkout-email-input" autocomplete="email">
+      </div>
+      <div class="Field">
+        <label for="contact-phone">Phone number</label>
+        <input type="tel" id="contact-phone" name="phone" class="Input Input--text">
+      </div>
+    </div>
+  </section>
+
+  <section class="Panel" aria-labelledby="h-cart">
+    <h2 id="h-cart">Your cart</h2>
+    <ul class="LineItems">
+      <li class="LineItem" data-item-sku="MUG">
+        <span class="LineItem__name">Ceramic Mug</span>
+        <span class="LineItem__qty">1</span>
+        <span class="LineItem__price">$25.00</span>
+        <button type="button" class="Button Button--ghost LineItem__remove" aria-label="Remove">Remove</button>
+      </li>
+      <li class="LineItem" data-item-sku="TEA">
+        <span class="LineItem__name">Loose Leaf Tea</span>
+        <span class="LineItem__qty">2</span>
+        <span class="LineItem__price">$24.00</span>
+        <button type="button" class="Button Button--ghost LineItem__remove" aria-label="Remove">Remove</button>
+      </li>
+      <li class="LineItem" data-item-sku="HNY">
+        <span class="LineItem__name">Wildflower Honey</span>
+        <span class="LineItem__qty">1</span>
+        <span class="LineItem__price">$11.00</span>
+        <button type="button" class="Button Button--ghost LineItem__remove" aria-label="Remove">Remove</button>
+      </li>
+    </ul>
+    <button type="button" class="Button Button--link GiftCard__toggle">Apply a gift card</button>
+  </section>
+
+  <section class="Panel" aria-labelledby="h-promo">
+    <h2 id="h-promo">Promo code</h2>
+    <div class="PromoCode-root">
+      <input type="text" class="Input Input--text" aria-label="Promo code" name="promo" readonly>
+      <button type="button" class="Button Button--secondary PromoCode__button">Apply code</button>
+    </div>
+    <p class="PromoCode__hint">One promotional code per order.</p>
+  </section>
+
+  <section class="Panel" aria-labelledby="h-ship">
+    <h2 id="h-ship">Shipping</h2>
+    <div class="Field-group">
+      <div class="Field">
+        <label for="province">Province</label>
+        <select id="province" name="province" class="Input Input--select">
+          <option value="BC">British Columbia</option>
+          <option value="AB">Alberta</option>
+          <option value="QC">Quebec</option>
+        </select>
+      </div>
+    </div>
+    <fieldset class="ShipMethods">
+      <legend>Shipping method</legend>
+      <label class="RadioRow"><input type="radio" name="ship" value="standard" checked> Standard (5 days)</label>
+      <label class="RadioRow"><input type="radio" name="ship" value="express_saver"> Express Saver (3 days)</label>
+      <label class="RadioRow"><input type="radio" name="ship" value="expedited"> Expedited (2 days)</label>
+    </fieldset>
+  </section>
+
+  <section class="Panel" aria-labelledby="h-pay">
+    <h2 id="h-pay">Payment</h2>
+    <div class="PaymentFields__secure">
+      <div class="Field">
+        <label for="card-number">Card number</label>
+        <input type="text" id="card-number" name="cc-number" class="Input Input--text"
+               data-testid="cc-number" inputmode="numeric">
+      </div>
+      <div class="Field">
+        <label for="card-cvc">Security code</label>
+        <input type="text" id="card-cvc" name="cc-cvc" class="Input Input--text">
+      </div>
+    </div>
+  </section>
+
+  <aside class="Panel OrderSummary" aria-labelledby="h-sum">
+    <h2 id="h-sum">Order summary</h2>
+    <div class="OrderSummary__row"><span class="OrderSummary__label">Subtotal</span><span class="OrderSummary__value">$49.00</span></div>
+    <div class="OrderSummary__row"><span class="OrderSummary__label">Discount</span><span class="OrderSummary__value">-$3.43</span></div>
+    <div class="OrderSummary__row"><span class="OrderSummary__label">Shipping</span><span class="OrderSummary__value">$0.00</span></div>
+    <div class="OrderSummary__row"><span class="OrderSummary__label">Tax (HST 13%)</span><span class="OrderSummary__value">$3.02</span></div>
+    <div class="OrderSummary__row OrderSummary__row--total"><span class="OrderSummary__label">Total</span><span class="OrderSummary__value" data-testid="order-total">$49.00</span></div>
+  </aside>
+
+  <section class="Panel Consent">
+    <label class="CheckRow" for="accept-news">
+      <input type="checkbox" id="accept-news" name="news"> I agree to receive offers by email
+    </label>
+  </section>
+
+  <div class="Checkout__actions">
+    <button type="button" class="Button Button--primary"
+            data-testid="save-for-later">Save for later</button>
+  </div>
+</main>

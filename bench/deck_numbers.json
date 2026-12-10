@@ -1,0 +1,448 @@
+{
+  "meta": {
+    "event": "BrowserStack Day Toronto",
+    "date": "December 2026",
+    "speaker": "Devang Sharma",
+    "repo": "github.com/Devang-25/flakelab",
+    "generated_by": "scripts/snapshot_numbers.py"
+  },
+  "spec": {
+    "rules": 12,
+    "invariants": 9,
+    "lines": 184
+  },
+  "specimen": {
+    "violations": 4,
+    "detail": [
+      {
+        "rule": "S6",
+        "short": "the 20% cap excludes the promo code, so totals exceed it",
+        "full": "the 20% cap is applied to volume+loyalty only; the promotional code is added on top, so the combined discount can exceed 20%"
+      },
+      {
+        "rule": "S8",
+        "short": "free shipping judged BEFORE the discount, not after",
+        "full": "the free-shipping threshold is measured on the discountable subtotal BEFORE discounts rather than after"
+      },
+      {
+        "rule": "S9",
+        "short": "shipping is taxed even when nothing in the cart is",
+        "full": "the shipping charge is always added to the taxable base, even for a cart containing no taxable merchandise"
+      },
+      {
+        "rule": "S10",
+        "short": "points earned on the subtotal, not on the net",
+        "full": "loyalty points are computed on the subtotal rather than on net (subtotal minus discount)"
+      }
+    ],
+    "own_tests": 109,
+    "own_tests_passed": 109
+  },
+  "experiment": {
+    "mutants": 105,
+    "suites": [
+      {
+        "key": "human",
+        "label": "hand-written",
+        "tests": 25,
+        "coverage": 89.3,
+        "killed": 66,
+        "score": 62.9,
+        "dead": 0,
+        "dead_pct": 0,
+        "coupled": 0,
+        "churn": 0,
+        "caught": true,
+        "failures": 4,
+        "rules": []
+      },
+      {
+        "key": "spec",
+        "label": "AI, spec-blind",
+        "tests": 77,
+        "coverage": 93.4,
+        "killed": 72,
+        "score": 68.6,
+        "dead": 32,
+        "dead_pct": 42,
+        "coupled": 0,
+        "churn": 0,
+        "caught": true,
+        "failures": 14,
+        "rules": [
+          "S6",
+          "S8",
+          "S9",
+          "S10"
+        ]
+      },
+      {
+        "key": "source",
+        "label": "AI, source-aware",
+        "tests": 109,
+        "coverage": 89.3,
+        "killed": 57,
+        "score": 54.3,
+        "dead": 64,
+        "dead_pct": 59,
+        "coupled": 22,
+        "churn": 10,
+        "caught": false,
+        "failures": 0,
+        "rules": []
+      }
+    ],
+    "score_delta": 14.3,
+    "test_delta": -32
+  },
+  "harness": {
+    "roles": [
+      {
+        "key": "author",
+        "name": "Author",
+        "mandate": "Implement the specification.",
+        "reads": [
+          "spec",
+          "source"
+        ],
+        "is_model": true,
+        "may_approve": false,
+        "why": "Writes the code. Has every incentive to believe it is correct, which is exactly why it is not allowed to grade itself.",
+        "reads_source": true
+      },
+      {
+        "key": "spec_verifier",
+        "name": "Spec verifier",
+        "mandate": "Write tests from the specification. Never read the implementation.",
+        "reads": [
+          "spec"
+        ],
+        "is_model": true,
+        "may_approve": false,
+        "why": "The read restriction IS the mechanism. A model shown the source writes tests that describe it; a model shown only the spec has to encode what the behaviour should be, because it has nothing to copy.",
+        "reads_source": false
+      },
+      {
+        "key": "adversary",
+        "name": "Adversary",
+        "mandate": "Find one input where the implementation contradicts the spec.",
+        "reads": [
+          "spec"
+        ],
+        "is_model": false,
+        "may_approve": false,
+        "why": "Rewarded for a failing input, not a green suite. Searches boundaries derived from the spec, then shrinks what it finds so a human can act on it. No model involved -- this one is a search.",
+        "reads_source": false
+      },
+      {
+        "key": "property_prover",
+        "name": "Property prover",
+        "mandate": "Assert invariants that must hold for every input.",
+        "reads": [
+          "spec"
+        ],
+        "is_model": false,
+        "may_approve": false,
+        "why": "Never writes down an expected answer, so there is nothing to copy from the code. Catches the whole class of bugs that example-based tests walk past.",
+        "reads_source": false
+      },
+      {
+        "key": "mutation_sentinel",
+        "name": "Mutation sentinel",
+        "mandate": "Break the code on purpose and check the suite notices.",
+        "reads": [
+          "source"
+        ],
+        "is_model": false,
+        "may_approve": false,
+        "why": "The only role that is allowed to read the source, because it does not form an opinion about it -- it is arithmetic. This is what makes it un-foolable: it cannot be argued with and it has nothing to agree with.",
+        "reads_source": true
+      },
+      {
+        "key": "reviewer",
+        "name": "Reviewer",
+        "mandate": "Raise objections. May block; may never approve.",
+        "reads": [
+          "spec",
+          "source",
+          "tests"
+        ],
+        "is_model": true,
+        "may_approve": false,
+        "why": "Deliberately asymmetric. A model asked 'is this correct?' says yes far too often. A model asked 'what is wrong with this?' is useful. So the only button it has is the red one.",
+        "reads_source": true
+      }
+    ],
+    "violations_present": [
+      "S6",
+      "S8",
+      "S9",
+      "S10"
+    ],
+    "violations_found": [
+      "S6",
+      "S8",
+      "S9",
+      "S10"
+    ],
+    "missed": [],
+    "independent_checkers": 3,
+    "worst_overlap": 1.0,
+    "adversary_cases": 4000,
+    "adversary_seconds": 0.14,
+    "counterexamples": [
+      {
+        "pid": "P2",
+        "rule": "S6",
+        "cart": "$1.00  \u00b7  SAVE25 25%",
+        "detail": "discount 25 is 25.0% of discountable 100, above the 20% cap (ceiling 21)",
+        "shrink_steps": 14
+      },
+      {
+        "pid": "P3",
+        "rule": "S8",
+        "cart": "$100.00",
+        "detail": "post-discount discountable is 9000 (< 10000) and the customer has no shipping waiver, but shipping was free",
+        "shrink_steps": 15
+      },
+      {
+        "pid": "P4",
+        "rule": "S9",
+        "cart": "$1.00 grocery",
+        "detail": "cart has no taxable merchandise but tax was 129 cents",
+        "shrink_steps": 6
+      },
+      {
+        "pid": "P5",
+        "rule": "S10",
+        "cart": "$50.00",
+        "detail": "points 50 != floor(net 4750 / 100) = 47",
+        "shrink_steps": 47
+      }
+    ],
+    "pairs": [
+      {
+        "a": "spec_verifier",
+        "b": "adversary",
+        "overlap": 1.0,
+        "redundant": true
+      }
+    ],
+    "gate_submitted": {
+      "approved": false,
+      "conditions": [
+        {
+          "name": "no outstanding counterexamples",
+          "ok": false,
+          "detail": "4 spec violations with a reproducing input",
+          "advice": "each one names a rule and a cart; fix the code or change the rule",
+          "advisory": false
+        },
+        {
+          "name": "suite can actually fail",
+          "ok": false,
+          "detail": "mutation score 54.3% (floor 60%)",
+          "advice": "coverage is not evidence; require a detection score",
+          "advisory": false
+        },
+        {
+          "name": "few dead tests",
+          "ok": false,
+          "detail": "59% of tests cannot fail for any single-token defect (limit 10%)",
+          "advice": "prune them; they are maintenance weight with no detection value",
+          "advisory": false
+        },
+        {
+          "name": "tests are spec-blind",
+          "ok": false,
+          "detail": "written by something that had read the implementation",
+          "advice": "a verifier that read the code describes the code",
+          "advisory": false
+        },
+        {
+          "name": "enough independent checkers",
+          "ok": true,
+          "detail": "3 checker(s) independent of the author (minimum 2)",
+          "advice": "one check is a single point of failure",
+          "advisory": false
+        },
+        {
+          "name": "checkers are not duplicates",
+          "ok": false,
+          "detail": "highest pairwise overlap 100% (limit 95%)",
+          "advice": "two checkers that always agree are one checker; vary what they read",
+          "advisory": true
+        }
+      ]
+    },
+    "gate_after": {
+      "approved": true,
+      "conditions": [
+        {
+          "name": "no outstanding counterexamples",
+          "ok": true,
+          "detail": "none found",
+          "advisory": false
+        },
+        {
+          "name": "suite can actually fail",
+          "ok": true,
+          "detail": "mutation score 68.6% (floor 60%)",
+          "advisory": false
+        },
+        {
+          "name": "few dead tests",
+          "ok": true,
+          "detail": "0% of tests cannot fail for any single-token defect (limit 10%)",
+          "advisory": false
+        },
+        {
+          "name": "tests are spec-blind",
+          "ok": true,
+          "detail": "written from the specification, implementation withheld",
+          "advisory": false
+        },
+        {
+          "name": "enough independent checkers",
+          "ok": true,
+          "detail": "3 checker(s) independent of the author (minimum 2)",
+          "advisory": false
+        },
+        {
+          "name": "checkers are not duplicates",
+          "ok": true,
+          "detail": "highest pairwise overlap 0% (limit 95%)",
+          "advisory": true
+        }
+      ]
+    },
+    "guidelines": [
+      {
+        "title": "Never let the thing that wrote the code write its tests",
+        "why": "Not a style preference -- a measured 14 point difference in defect detection, and the difference between catching four live bugs and shipping them green."
+      },
+      {
+        "title": "Review the specification, not the diff",
+        "why": "The spec is small, stable and high-leverage; the diff is large, churning and mostly mechanical. Put the senior attention where it compounds."
+      },
+      {
+        "title": "Make approval mechanical",
+        "why": "Agents produce evidence and objections. Nothing merges because something said it looked fine."
+      },
+      {
+        "title": "Keep one checker that has no opinion",
+        "why": "Mutation testing cannot be reasoned with, which is the feature. Every other check is a judgement that can be confidently wrong."
+      },
+      {
+        "title": "Measure whether your checkers are actually different",
+        "why": "Defence in depth that all derives from one source of truth is defence in one layer, billed as several."
+      },
+      {
+        "title": "Write properties, not just examples",
+        "why": "An example asserts one answer and someone had to supply it. A property asserts a relationship and nobody did."
+      }
+    ]
+  },
+  "loop": {
+    "benign": 12,
+    "regressions": 6,
+    "heal_rate": 100.0,
+    "strategies": [
+      {
+        "name": "tuned to fix as much as possible",
+        "healed": 12,
+        "benign": 12,
+        "heal_rate": 100.0,
+        "escapes": 2,
+        "escape_rate": 33.3
+      },
+      {
+        "name": "matching on where things sit",
+        "healed": 12,
+        "benign": 12,
+        "heal_rate": 100.0,
+        "escapes": 1,
+        "escape_rate": 16.7
+      },
+      {
+        "name": "matching on what things are",
+        "healed": 12,
+        "benign": 12,
+        "heal_rate": 100.0,
+        "escapes": 0,
+        "escape_rate": 0.0
+      }
+    ],
+    "llm_calls": 5,
+    "llm_usd": 0.00367
+  },
+  "volume": {
+    "tests": 412,
+    "targets": 4,
+    "executions": 1648,
+    "red_executions": 395,
+    "red_tests": 114,
+    "root_causes": 34,
+    "signatures": 4,
+    "worst_signature": "TimeoutError: waiting for selector",
+    "worst_signature_count": 6,
+    "worst_signature_causes": [
+      "locator drift",
+      "race wait",
+      "order dependence",
+      "data collision",
+      "third party",
+      "app regression"
+    ],
+    "hours_by_symptom": 52.2,
+    "hours_by_cause": 15.2,
+    "hours_after": 10.8,
+    "hours_saved": 41.4,
+    "taxonomy_classes": 10
+  },
+  "architecture": {
+    "per_selector_calls": 24720,
+    "per_selector_usd_month": 4174,
+    "tiered_calls": 5,
+    "tiered_usd_month": 0.84,
+    "ratio": 4944
+  },
+  "acts": [
+    {
+      "n": 1,
+      "title": "The code an agent just wrote",
+      "question": "It is clean, documented, and it passes its tests. Is it correct?",
+      "takeaway": "It passes 109 of its own tests and violates the spec four times. Green is not evidence."
+    },
+    {
+      "n": 2,
+      "title": "Same model, same task \u2014 one difference",
+      "question": "What happens if the test writer is not shown the implementation?",
+      "takeaway": "Shown the code, a verifier describes the code. Shown only the spec, it has to decide what is correct."
+    },
+    {
+      "n": 3,
+      "title": "Six roles, and nothing may approve",
+      "question": "Who checked it, what were they allowed to read, and who agreed?",
+      "takeaway": "Independence from the author stops a bug being ratified. Independence between checkers tells you how many you really have."
+    },
+    {
+      "n": 4,
+      "title": "The loop that closes on itself",
+      "question": "If AI also fixes the tests when they fail, who checked anything?",
+      "takeaway": "A healer measured on how much it fixes will hide bugs. Measure what it hides."
+    },
+    {
+      "n": 5,
+      "title": "Surviving the volume",
+      "question": "Agents produce failures faster than people can read them.",
+      "takeaway": "Red tests are symptoms. Triage effort scales with causes, not symptoms \u2014 and this part needs no AI at all."
+    },
+    {
+      "n": 6,
+      "title": "What may merge",
+      "question": "Every condition mechanical. No agent gets a vote.",
+      "takeaway": "Approval you can talk an agent into is not approval."
+    }
+  ]
+}

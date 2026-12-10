@@ -1,0 +1,12 @@
+# Everything the demo needs. Deliberately tiny: no browser, no grid, no
+# network. It has to install and run on a conference laptop.
+rich>=13.7
+pytest>=8.0
+beautifulsoup4>=4.12        # pulls soupsieve for CSS selectors; no C extension
+
+# Only needed to (re)build the slide deck from bench/deck_numbers.json.
+python-pptx>=1.0
+
+# Only needed to RE-RECORD the adjudication cassette against the live API.
+# Replaying the committed cassette needs nothing.
+anthropic>=0.40

@@ -1,0 +1,89 @@
+{
+  "entries": {
+    "a96ae81104a92e67": {
+      "candidates": [
+        "$3.02",
+        "tax (hst 13%)",
+        "$0.00",
+        "$49.00"
+      ],
+      "index": 0,
+      "locator": "tax_line",
+      "model": "claude-haiku-4-5",
+      "reason": "The recorded element is the value cell of the tax row and candidate 0 is the value cell of that same 'Tax (HST 13%)' row; candidate 1 is that row's label rather than its value.",
+      "tokens_in": 401,
+      "tokens_out": 63,
+      "version": "v2"
+    },
+    "a9c05243af714069": {
+      "candidates": [
+        "apply a gift card",
+        "remove loose leaf tea",
+        "remove ceramic mug",
+        "apply code"
+      ],
+      "index": 0,
+      "locator": "giftcard",
+      "model": "claude-haiku-4-5",
+      "reason": "Same gift-card control in the same cart section, reworded from 'Use' to 'Apply'; the other candidates are per-item Remove buttons and the promo-code button, which do different jobs.",
+      "tokens_in": 469,
+      "tokens_out": 65,
+      "version": "v2"
+    },
+    "b92e388d6c789d68": {
+      "candidates": [
+        "i agree to receive offers by email",
+        "email address",
+        "i agree to receive offers by email",
+        "express saver (3 days)"
+      ],
+      "index": null,
+      "locator": "terms",
+      "model": "claude-haiku-4-5",
+      "reason": "Consenting to receive marketing email is not accepting the terms of service, so the terms checkbox appears to have been removed rather than renamed.",
+      "tokens_in": 435,
+      "tokens_out": 56,
+      "version": "v3"
+    },
+    "d4afde7cde042d9f": {
+      "candidates": [
+        "express saver (3 days)",
+        "expedited (2 days)"
+      ],
+      "index": 1,
+      "locator": "ship_express",
+      "model": "claude-haiku-4-5",
+      "reason": "The recorded option promised two-day delivery, and 'Expedited (2 days)' carries that same service level, whereas 'Express Saver (3 days)' is a slower separate tier that only shares the word Express.",
+      "tokens_in": 335,
+      "tokens_out": 69,
+      "version": "v2"
+    },
+    "fa54bf86e110ae9a": {
+      "candidates": [
+        "apply code",
+        "save for later",
+        "apply a gift card",
+        "remove"
+      ],
+      "index": null,
+      "locator": "place_order",
+      "model": "claude-haiku-4-5",
+      "reason": "No candidate submits the order: 'Save for later' now occupies the primary action slot but stores the cart instead of placing it, so the submit control appears to have been removed.",
+      "tokens_in": 441,
+      "tokens_out": 64,
+      "version": "v3"
+    }
+  },
+  "meta": {
+    "pricing_usd_per_mtok": {
+      "as_of": "2026-12",
+      "input": 1.0,
+      "output": 5.0
+    },
+    "provenance": "These five verdicts were authored by Claude Opus 5 (model id claude-opus-5) while building this repository, by answering verbatim the five prompts that flakelab/adjudicator.py generates. They are real model judgments on the real prompts, but they were NOT produced by an API call to claude-haiku-4-5, which is the model the production path targets. Re-record against the live API with FLAKELAB_LLM=live ANTHROPIC_API_KEY=... python -m flakelab.rerecord.",
+    "recorded": "2026-12",
+    "target_model": "claude-haiku-4-5",
+    "token_counts": "ESTIMATED, not measured: ceil(len(text)/3.6) plus envelope. Used only by the cost model in flakelab/economics.py. Exact counts require messages.count_tokens.",
+    "what": "Adjudications for the ambiguous tail of locator breaks in this repo."
+  }
+}

@@ -1,0 +1,99 @@
+<!-- Baseline: the DOM the suite was recorded against. Sprint 41. -->
+<main class="checkout" data-page="checkout">
+  <h1 class="checkout-title">Checkout</h1>
+
+  <section class="panel contact-panel" aria-labelledby="h-contact">
+    <h2 id="h-contact">Contact</h2>
+    <div class="field">
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" class="input input-text"
+             data-testid="checkout-email" autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="phone">Phone number</label>
+      <input type="tel" id="phone" name="phone" class="input input-text">
+    </div>
+  </section>
+
+  <section class="panel cart-panel" aria-labelledby="h-cart">
+    <h2 id="h-cart">Your cart</h2>
+    <ul class="line-items">
+      <li class="line-item" data-sku="MUG">
+        <span class="li-name">Ceramic Mug</span>
+        <span class="li-qty">1</span>
+        <span class="li-price">$25.00</span>
+        <button type="button" class="btn btn-ghost remove" aria-label="Remove Ceramic Mug">Remove</button>
+      </li>
+      <li class="line-item" data-sku="TEA">
+        <span class="li-name">Loose Leaf Tea</span>
+        <span class="li-qty">2</span>
+        <span class="li-price">$24.00</span>
+        <button type="button" class="btn btn-ghost remove" aria-label="Remove Loose Leaf Tea">Remove</button>
+      </li>
+    </ul>
+    <button type="button" class="btn btn-link giftcard-toggle">Use a gift card</button>
+  </section>
+
+  <section class="panel promo-panel" aria-labelledby="h-promo">
+    <h2 id="h-promo">Promo code</h2>
+    <div class="promo-field">
+      <input type="text" class="input input-text" aria-label="Promo code" name="promo">
+      <button type="button" class="btn btn-secondary promo-apply">Apply</button>
+    </div>
+    <p class="promo-hint">One promotional code per order.</p>
+  </section>
+
+  <section class="panel shipping-panel" aria-labelledby="h-ship">
+    <h2 id="h-ship">Shipping</h2>
+    <div class="field">
+      <label for="province">Province</label>
+      <select id="province" name="province" class="input input-select">
+        <option value="ON">Ontario</option>
+        <option value="BC">British Columbia</option>
+        <option value="AB">Alberta</option>
+        <option value="QC">Quebec</option>
+      </select>
+    </div>
+    <fieldset class="ship-methods">
+      <legend>Shipping method</legend>
+      <label class="radio-row"><input type="radio" name="ship" value="standard" checked> Standard (5 days)</label>
+      <label class="radio-row"><input type="radio" name="ship" value="express"> Express (2 days)</label>
+    </fieldset>
+  </section>
+
+  <section class="panel payment-panel" aria-labelledby="h-pay">
+    <h2 id="h-pay">Payment</h2>
+    <div class="field">
+      <label for="cc-number">Card number</label>
+      <input type="text" id="cc-number" name="cc-number" class="input input-text"
+             data-testid="cc-number" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="cc-cvc">Security code</label>
+      <input type="text" id="cc-cvc" name="cc-cvc" class="input input-text">
+    </div>
+  </section>
+
+  <aside class="panel summary" aria-labelledby="h-sum">
+    <h2 id="h-sum">Order summary</h2>
+    <div class="summary-row"><span class="label">Subtotal</span><span class="subtotal-value">$49.00</span></div>
+    <div class="summary-row"><span class="label">Discount</span><span class="discount-value">-$3.43</span></div>
+    <div class="summary-row"><span class="label">Shipping</span><span class="shipping-value">$0.00</span></div>
+    <div class="summary-row"><span class="label">Tax (HST 13%)</span><span class="tax-value">$3.02</span></div>
+    <div class="summary-row summary-total"><span class="label">Total</span><span class="total-value" data-testid="order-total">$48.59</span></div>
+  </aside>
+
+  <section class="panel consent-panel">
+    <label class="check-row" for="terms">
+      <input type="checkbox" id="terms" name="terms"> I agree to the terms of service
+    </label>
+    <label class="check-row" for="news">
+      <input type="checkbox" id="news" name="news"> I agree to receive offers by email
+    </label>
+  </section>
+
+  <div class="actions">
+    <button type="submit" id="place-order" class="btn btn-primary"
+            data-testid="place-order">Place order</button>
+  </div>
+</main>
